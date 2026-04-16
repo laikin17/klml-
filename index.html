@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安全提示：谨慎扫描二维码</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warning: '#FFD700',
+                        dark: '#1A1A1A',
+                        danger: '#FF4500'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-border': 'pulse-border 2s infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate'
+                    },
+                    keyframes: {
+                        'pulse-border': {
+                            '0%, 100%': { boxShadow: '0 0 5px 2px rgba(255, 215, 0, 0.7)' },
+                            '50%': { boxShadow: '0 0 20px 5px rgba(255, 215, 0, 0.9)' }
+                        },
+                        'glow': {
+                            '0%': { textShadow: '0 0 5px rgba(255, 215, 0, 0.7)' },
+                            '100%': { textShadow: '0 0 20px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.6)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .border-glow {
+                box-shadow: 0 0 15px 5px rgba(255, 215, 0, 0.7);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+            .gradient-bg {
+                background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col items-center justify-center p-4 text-white">
+    <!-- 主要内容容器 -->
+    <div class="max-w-md w-full">
+        <!-- 图标容器 -->
+        <div class="flex justify-center mb-6">
+            <div class="relative w-32 h-32 hover-scale">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/7f77182631c64433996ea399746a2c8c~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260416163741A2066AD40FDA2E7F6AEE&rrcfp=f06b921b&x-expires=1778920676&x-signature=xaGr8XaU1fezVFS8SCegK58DtTU%3D" 
+                     alt="二维码警示图标" 
+                     class="w-full h-full object-contain animate-pulse-border rounded-lg">
+            </div>
+        </div>
+        
+        <!-- 警示语容器 -->
+        <div class="bg-dark bg-opacity-80 rounded-xl p-8 border-2 border-warning border-glow hover-scale">
+            <h1 id="warning-text" class="text-2xl md:text-3xl font-bold text-center text-warning animate-glow mb-4">
+                不要轻易扫描陌生的二维码哟！
+            </h1>
+            <div class="mt-6 text-center">
+                <p class="text-gray-300 mb-4">扫描不明二维码可能导致：</p>
+                <ul class="text-left space-y-2 text-gray-300">
+                    <li class="flex items-center">
+                        <i class="fa fa-exclamation-triangle text-warning mr-2"></i>
+                        个人信息泄露
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa fa-exclamation-triangle text-warning mr-2"></i>
+                        手机被恶意软件感染
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa fa-exclamation-triangle text-warning mr-2"></i>
+                        财产损失风险
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 底部提示 -->
+        <div class="mt-8 text-center text-gray-400 text-sm">
+            <p>安全提示：仅扫描来源可信的二维码</p>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载时的动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 使用GSAP创建入场动画
+            gsap.from('.relative', {
+                y: -50,
+                opacity: 0,
+                duration: 1,
+                ease: 'back.out(1.7)'
+            });
+            
+            gsap.from('.bg-dark', {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power2.out'
+            });
+            
+            gsap.from('.mt-8', {
+                opacity: 0,
+                duration: 1,
+                delay: 0.6,
+                ease: 'power2.out'
+            });
+            
+            // 为警示语添加打字机效果
+            const warningText = document.getElementById('warning-text');
+            const originalText = warningText.textContent;
+            warningText.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    warningText.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            
+            // 延迟启动打字机效果
+            setTimeout(typeWriter, 1500);
+        });
+    </script>
+</body>
+</html>
